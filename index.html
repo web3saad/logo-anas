@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Logo color customizer</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { width: 100%; min-height: 100%; margin: 0; }
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #000;
+      color: #f5f5f5;
+      font: 15px/1.4 system-ui, sans-serif;
+    }
+    main { width: min(760px, 100%); padding: 32px 24px; text-align: center; }
+    .mark { display: block; width: min(610px, 88vw); height: auto; margin: 0 auto 38px; }
+    .controls { display: flex; justify-content: center; align-items: center; gap: 14px; flex-wrap: wrap; }
+    label { color: #ccc; }
+    input[type="color"] { width: 48px; height: 40px; padding: 3px; border: 1px solid #555; border-radius: 8px; background: #181818; cursor: pointer; }
+    output { min-width: 82px; color: #ddd; font: 14px ui-monospace, monospace; }
+    .swatches { display: flex; justify-content: center; gap: 9px; margin-top: 18px; }
+    .swatch { width: 25px; height: 25px; border: 2px solid #aaa; border-radius: 50%; cursor: pointer; }
+    .swatch:focus-visible, input:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <main>
+    <svg class="mark" viewBox="0 0 610 405" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gold slash and white stylized B logo">
+      <path id="gold-bar" fill="#e7b84d" d="M236 0h94L94 405H0z"/>
+      <path fill="#fff" fill-rule="evenodd" d="M360 0h147c49 0 87 38 87 86 0 31-15 58-40 74 31 15 48 43 48 77 0 49-38 88-89 88H170l39-64h281c22 0 34-12 34-34s-13-35-36-35H257l38-62h183c21 0 32-12 32-31 0-19-12-31-33-31H324z"/>
+    </svg>
+    <div class="controls">
+      <label for="color">Gold bar color</label>
+      <input id="color" type="color" value="#e7b84d" aria-label="Choose gold bar color">
+      <output id="hex" for="color">#E7B84D</output>
+    </div>
+    <div class="swatches" aria-label="Color presets">
+      <button class="swatch" type="button" title="Gold" aria-label="Gold" data-color="#e7b84d" style="background:#e7b84d"></button>
+      <button class="swatch" type="button" title="Blue" aria-label="Blue" data-color="#3478f6" style="background:#3478f6"></button>
+      <button class="swatch" type="button" title="Red" aria-label="Red" data-color="#ed4b4b" style="background:#ed4b4b"></button>
+      <button class="swatch" type="button" title="Green" aria-label="Green" data-color="#37b878" style="background:#37b878"></button>
+      <button class="swatch" type="button" title="Purple" aria-label="Purple" data-color="#a76cf5" style="background:#a76cf5"></button>
+    </div>
+  </main>
+  <script>
+    const picker = document.querySelector('#color');
+    const bar = document.querySelector('#gold-bar');
+    const hex = document.querySelector('#hex');
+    function setColor(color) {
+      picker.value = color;
+      bar.setAttribute('fill', color);
+      hex.value = color.toUpperCase();
+    }
+    picker.addEventListener('input', () => setColor(picker.value));
+    document.querySelectorAll('.swatch').forEach((button) => {
+      button.addEventListener('click', () => setColor(button.dataset.color));
+    });
+  </script>
+</body>
+</html>
