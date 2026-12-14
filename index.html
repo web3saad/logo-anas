@@ -16,11 +16,14 @@
       font: 15px/1.4 system-ui, sans-serif;
     }
     main { width: min(760px, 100%); padding: 32px 24px; text-align: center; }
-    .mark { display: block; width: min(610px, 88vw); height: auto; margin: 0 auto 38px; }
+    .mark { display: block; width: min(560px, 80vw); height: auto; margin: 0 auto 24px; }
     .controls { display: flex; justify-content: center; align-items: center; gap: 14px; flex-wrap: wrap; }
     label { color: #ccc; }
     input[type="color"] { width: 48px; height: 40px; padding: 3px; border: 1px solid #555; border-radius: 8px; background: #181818; cursor: pointer; }
     output { min-width: 82px; color: #ddd; font: 14px ui-monospace, monospace; }
+    .download { padding: 10px 16px; border: 0; border-radius: 7px; background: #c6a15b; color: #080705; font: 600 14px system-ui, sans-serif; cursor: pointer; }
+    .download:hover { background: #d4b476; }
+    .download:focus-visible { outline: 2px solid white; outline-offset: 3px; }
     .swatches { display: flex; justify-content: center; gap: 9px; margin-top: 18px; }
     .swatch { width: 25px; height: 25px; border: 2px solid #aaa; border-radius: 50%; cursor: pointer; }
     .swatch:focus-visible, input:focus-visible { outline: 2px solid white; outline-offset: 3px; }
@@ -28,17 +31,21 @@
 </head>
 <body>
   <main>
-    <svg class="mark" viewBox="0 0 610 405" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gold slash and white stylized B logo">
-      <path id="gold-bar" fill="#e7b84d" d="M236 0h94L94 405H0z"/>
-      <path fill="#fff" fill-rule="evenodd" d="M360 0h147c49 0 87 38 87 86 0 31-15 58-40 74 31 15 48 43 48 77 0 49-38 88-89 88H170l39-64h281c22 0 34-12 34-34s-13-35-36-35H257l38-62h183c21 0 32-12 32-31 0-19-12-31-33-31H324z"/>
+    <svg class="mark" viewBox="0 0 1080 1080" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gold slash and white stylized B logo on black">
+      <rect width="1080" height="1080" fill="#000"/>
+      <g transform="translate(204.5 317.25) scale(1.1)">
+        <path id="gold-bar" fill="#C6A15B" d="M236 0h94L94 405H0z"/>
+        <path fill="#fff" fill-rule="evenodd" d="M360 0h147c49 0 87 38 87 86 0 31-15 58-40 74 31 15 48 43 48 77 0 49-38 88-89 88H170l39-64h281c22 0 34-12 34-34s-13-35-36-35H257l38-62h183c21 0 32-12 32-31 0-19-12-31-33-31H324z"/>
+      </g>
     </svg>
     <div class="controls">
       <label for="color">Gold bar color</label>
-      <input id="color" type="color" value="#e7b84d" aria-label="Choose gold bar color">
-      <output id="hex" for="color">#E7B84D</output>
+      <input id="color" type="color" value="#C6A15B" aria-label="Choose gold bar color">
+      <output id="hex" for="color">#C6A15B</output>
+      <button class="download" id="download" type="button">Download PNG</button>
     </div>
     <div class="swatches" aria-label="Color presets">
-      <button class="swatch" type="button" title="Gold" aria-label="Gold" data-color="#e7b84d" style="background:#e7b84d"></button>
+      <button class="swatch" type="button" title="Cream gold" aria-label="Cream gold" data-color="#C6A15B" style="background:#C6A15B"></button>
       <button class="swatch" type="button" title="Blue" aria-label="Blue" data-color="#3478f6" style="background:#3478f6"></button>
       <button class="swatch" type="button" title="Red" aria-label="Red" data-color="#ed4b4b" style="background:#ed4b4b"></button>
       <button class="swatch" type="button" title="Green" aria-label="Green" data-color="#37b878" style="background:#37b878"></button>
@@ -57,6 +64,30 @@
     picker.addEventListener('input', () => setColor(picker.value));
     document.querySelectorAll('.swatch').forEach((button) => {
       button.addEventListener('click', () => setColor(button.dataset.color));
+    });
+    document.querySelector('#download').addEventListener('click', () => {
+      const svg = document.querySelector('.mark').cloneNode(true);
+      svg.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+      svg.setAttribute('width', '1080');
+      svg.setAttribute('height', '1080');
+      const source = new Blob([new XMLSerializer().serializeToString(svg)], {type: 'image/svg+xml;charset=utf-8'});
+      const image = new Image();
+      const sourceUrl = URL.createObjectURL(source);
+      image.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = 1080;
+        canvas.height = 1080;
+        canvas.getContext('2d').drawImage(image, 0, 0, 1080, 1080);
+        URL.revokeObjectURL(sourceUrl);
+        canvas.toBlob((png) => {
+          const link = document.createElement('a');
+          link.href = URL.createObjectURL(png);
+          link.download = 'logo-instagram.png';
+          link.click();
+          URL.revokeObjectURL(link.href);
+        }, 'image/png');
+      };
+      image.src = sourceUrl;
     });
   </script>
 </body>
